@@ -1,0 +1,47 @@
+[
+  {
+    "id": "recipe_1",
+    "name": "Chicken Karahi",
+    "required_ingredients": ["chicken", "tamatar", "dahi", "adrak", "lehsan", "lal mirch", "tel", "hari mirch", "kali mirch (whole)"],
+    "cooking_time_minutes": 45,
+    "spice_level": "medium-high",
+    "cuisine": "Punjabi",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "recipe_2",
+    "name": "Aloo Gosht",
+    "required_ingredients": ["mutton", "aloo", "pyaz", "tamatar", "adrak", "lehsan", "lal mirch", "haldi", "tel", "garam masala"],
+    "cooking_time_minutes": 60,
+    "spice_level": "medium",
+    "cuisine": "Punjabi",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "recipe_3",
+    "name": "Beef Nihari",
+    "required_ingredients": ["beef", "nihari masala", "pyaz", "tel", "adrak", "lehsan", "ata", "hari mirch", "dhaniya", "nimbu"],
+    "cooking_time_minutes": 180,
+    "spice_level": "high",
+    "cuisine": "Karachi",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "recipe_4",
+    "name": "Chicken Biryani",
+    "required_ingredients": ["chicken", "chawal", "pyaz", "tamatar", "dahi", "adrak", "lehsan", "biryani masala", "tel", "aloo", "pudina", "dhaniya", "aloo bukhara"],
+    "cooking_time_minutes": 75,
+    "spice_level": "high",
+    "cuisine": "Sindhi",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "recipe_5",
+    "name": "Daal Mash",
+    "required_ingredients": ["daal mash", "pyaz", "adrak", "lehsan", "tamatar", "tel", "lal mirch", "haldi", "zeera", "hari mirch"],
+    "cooking_time_minutes": 40,
+    "spice_level": "medium",
+    "cuisine": "Punjabi",
+    "difficulty": "beginner"
+  }
+]
