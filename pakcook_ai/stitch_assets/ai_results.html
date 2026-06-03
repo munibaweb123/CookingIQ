@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e5e2e1",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cddad1",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#546059",
+                        "on-secondary-container": "#6d4700",
+                        "on-primary-container": "#9ae9ab",
+                        "surface-tint": "#1c6c3b",
+                        "primary": "#005127",
+                        "surface-bright": "#fcf9f8",
+                        "on-background": "#1c1b1b",
+                        "inverse-primary": "#8ad89c",
+                        "tertiary-fixed-dim": "#bdcac1",
+                        "on-tertiary-fixed": "#131e19",
+                        "on-surface-variant": "#404940",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1c1b1b",
+                        "primary-container": "#1b6b3a",
+                        "surface": "#fcf9f8",
+                        "tertiary": "#3d4842",
+                        "secondary-container": "#feb234",
+                        "error-container": "#ffdad6",
+                        "secondary": "#815500",
+                        "on-secondary-fixed-variant": "#624000",
+                        "on-primary-fixed": "#00210c",
+                        "inverse-surface": "#313030",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed-dim": "#ffb94c",
+                        "outline-variant": "#bfc9bd",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#005227",
+                        "tertiary-fixed": "#d9e6dd",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e5e2e1",
+                        "secondary-fixed": "#ffddb2",
+                        "outline": "#707a6f",
+                        "primary-fixed": "#a5f4b6",
+                        "on-secondary-fixed": "#291800",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed-dim": "#8ad89c",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "surface-container": "#f0eded",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#3e4943"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "20px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "12px",
+                        "sm": "8px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #EAF7EE;
+            color: #1C1B1B;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .steam-animation {
+            background: linear-gradient(90deg, transparent, rgba(138, 216, 156, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: steam 2s infinite linear;
+        }
+
+        @keyframes steam {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(27, 107, 58, 0.08);
+        }
+
+        .active-nav-glow {
+            box-shadow: 0 0 12px rgba(254, 178, 52, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background dark:bg-background flex justify-between items-center px-container-padding py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A stylized portrait photo of a professional chef wearing traditional white kitchen attire against a warm, soft green background. The lighting is professional and high-key, creating a clean, modern aesthetic that aligns with a high-end culinary AI brand. The mood is welcoming, expert, and hospitable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5hnhwRcA4jkRGDMNNTrbtuR1l2fG5uLjPglEsPzvHXGsw7llUWpRt56gA7kvnNRGShC9rtVaXsHnSPhnX6V5Te0b04bR0PjZC18hrhS6PNo4idhzRGacFEe45jQ136KaXsfFRXS105Rv-z7tqpvnbTHA2ye7FxxoRSpI6CE90IXegwaalkZsCYWuEttfxxMTme6D13AT6pswCfWDDh3kqbYYuQNlzR1Rp6B1rK3bDZ69ICNi5SxMvd8QBl1mfKXXZ5W0No0ZjMAs"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">PakCook AI</h1>
+</div>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="px-container-padding pt-md">
+<!-- Brand Header Section -->
+<section class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Yeh dishes ban sakti hain! 🍛</h2>
+<p class="text-on-surface-variant font-body-md">Based on the ingredients you have at home.</p>
+</section>
+<!-- DishCards Container -->
+<div class="flex flex-col gap-md">
+<!-- DishCard 1: Mutton Karahi -->
+<div class="bg-white rounded-xl custom-shadow overflow-hidden transition-all duration-300 active:scale-[0.98] border border-primary/5">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A steaming hot bowl of traditional Mutton Karahi served in a rustic black iron wok. The meat is tender and coated in a rich, spicy tomato-based gravy, garnished with fresh green chilies and julienned ginger. Warm, golden side lighting highlights the textures of the spices. Professional food photography style with a vibrant, hospitable atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoAKnDUZ0puTZN0VDhsnyOLpfXWKCEfOdeqcB-uHq6VnyrB0FNuIYw0lk8QzRgfoGB-kw_qeFCe-LALT9OmatOmER8dUJ2JrlARn0IhMHfs_jonK1qsmZHZGsmEE5MsoBZ_mvtUzbWK2TjRsjYKo-dzDpWef-TQznCtUxz5p8GtnpysyuHK7kBb64QNmnS0hTDsZWXi8MMwNiQSGkCCwdMMgObaPNC5HBsvhkzNl5Cowf199NiSNtSjCjqLxkdeLhD37DABXxmlNE"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-label-lg border border-primary/10">
+                        92% Ready
+                    </div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-primary">Mutton Karahi</h3>
+<span class="px-2 py-0.5 border border-outline rounded text-label-md text-outline">Punjabi</span>
+</div>
+<!-- Progress Bar -->
+<div class="mb-md">
+<div class="flex justify-between text-label-md mb-1 text-primary-container font-semibold">
+<span>Ingredients feasibility</span>
+<span>92% available</span>
+</div>
+<div class="w-full h-2.5 bg-primary/10 rounded-full overflow-hidden relative">
+<div class="h-full bg-primary-container rounded-full relative" style="width: 92%;">
+<div class="absolute inset-0 steam-animation"></div>
+</div>
+</div>
+</div>
+<!-- Ingredients Chips -->
+<div class="flex flex-col gap-2 mb-md">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Mutton
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Ginger
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Tomatoes
+                            </span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-lg border border-error text-error text-label-md bg-error/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">cancel</span> Coriander
+                            </span>
+</div>
+</div>
+<!-- Meta & CTA -->
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex gap-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-lg">45 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-secondary">local_fire_department</span>
+<span class="text-label-lg">High</span>
+</div>
+</div>
+<button class="flex items-center gap-1 text-primary font-bold text-label-lg hover:underline">
+                            Plan banao <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- DishCard 2: Sindhi Biryani -->
+<div class="bg-white rounded-xl custom-shadow overflow-hidden transition-all duration-300 active:scale-[0.98] border border-primary/5">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A festive platter of authentic Sindhi Biryani with layers of long-grain basmati rice, tender meat, and golden potatoes. The dish is aromatic and colorful, garnished with dried plums, lemon slices, and fresh mint leaves. The scene is shot from a top-down angle with warm, bright morning light, emphasizing a rich cultural heritage and gourmet quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpIqNg68Ets9ERjWJ7x1RLq1konOjavBnveNnfP-bXpqWXqMR7kiFbTJtbhgyUnd1qSHvkQRaBGzvBYqRTGRsbP9tJvF2d61HYY-EheebuQ7xPp2bWtNx0nA_rqowT9LkSCRB2VTkOVXBlSj9UgLWGPVWqK0-QtErs7qd36eeNuMDe13q2RKyUqqerhzJllraYhRP8oO6TbYRj1Tauw7m34GAUJWq2aXxZ3QWPCJ8nSgWNKCUxmnTMzVmdNlyT2ZshKuh3WJ-IEtA"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-label-lg border border-primary/10">
+                        78% Ready
+                    </div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-primary">Sindhi Biryani</h3>
+<span class="px-2 py-0.5 border border-outline rounded text-label-md text-outline">Sindhi</span>
+</div>
+<div class="mb-md">
+<div class="flex justify-between text-label-md mb-1 text-primary-container font-semibold">
+<span>Ingredients feasibility</span>
+<span>78% available</span>
+</div>
+<div class="w-full h-2.5 bg-primary/10 rounded-full overflow-hidden relative">
+<div class="h-full bg-primary-container rounded-full relative" style="width: 78%;">
+<div class="absolute inset-0 steam-animation"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-md">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Rice
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Onions
+                            </span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-lg border border-error text-error text-label-md bg-error/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">cancel</span> Yogurt
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-error text-error text-label-md bg-error/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">cancel</span> Saffron
+                            </span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex gap-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-lg">60 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-secondary">local_fire_department</span>
+<span class="text-label-lg">Medium</span>
+</div>
+</div>
+<button class="flex items-center gap-1 text-primary font-bold text-label-lg hover:underline">
+                            Plan banao <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- DishCard 3: Daal Chawal -->
+<div class="bg-white rounded-xl custom-shadow overflow-hidden transition-all duration-300 active:scale-[0.98] border border-primary/5">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A comforting, minimalist presentation of Daal Chawal. Golden yellow lentil curry topped with a sizzle of cumin tempering, served alongside fluffy white steamed rice and a side of traditional pickles. The lighting is soft and neutral, creating a clean, modern home-cooking aesthetic. Pristine white ceramics on a mint-colored background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpxEhJhHSyThaaP1SgOFg1Ff-weRmBdAar7YNsp__OhSbOwr00vE2YGnx5eFtNERDDef1rtBxDPzedO7e8EKBn96MGkAGvokhZ2jZ7MZTO6Gpt6jQUfB7wyJPaYwcInWOrvirMxFyO5li4dHic7Cjce_yxLkWBbWK8zlRD0cs_D6afhGxaBqyNwMFwj6y5pozUJ4DrZi2-UPxGbKE3ueVObQ85RvryqPD28R_ZooWZThqJYgPnrUzkGLMHFpcg25hIFza7hLrKblk"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-label-lg border border-primary/10">
+                        100% Ready
+                    </div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-primary">Special Daal Chawal</h3>
+<span class="px-2 py-0.5 border border-outline rounded text-label-md text-outline">Everyday</span>
+</div>
+<div class="mb-md">
+<div class="flex justify-between text-label-md mb-1 text-primary-container font-semibold">
+<span>Ingredients feasibility</span>
+<span>100% available</span>
+</div>
+<div class="w-full h-2.5 bg-primary/10 rounded-full overflow-hidden relative">
+<div class="h-full bg-primary-container rounded-full relative" style="width: 100%;">
+<div class="absolute inset-0 steam-animation"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-md">
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Lentils
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Rice
+                            </span>
+<span class="px-2 py-1 rounded-lg border border-primary text-primary text-label-md bg-primary/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span> Cumin
+                            </span>
+</div>
+<div class="text-label-md text-on-surface-variant italic">No ingredients missing!</div>
+</div>
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex gap-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-lg">25 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-secondary">local_fire_department</span>
+<span class="text-label-lg">Mild</span>
+</div>
+</div>
+<button class="flex items-center gap-1 text-primary font-bold text-label-lg hover:underline">
+                            Plan banao <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-lg flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1">psychology</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 shadow-[0px_-4px_20px_rgba(27,107,58,0.08)] bg-surface-container-lowest dark:bg-surface-container-low rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full p-2 h-11 w-11 active-nav-glow" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1">restaurant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md">Cookbook</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.bg-white.rounded-xl').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3').innerText;
+                console.log(`Navigating to recipe: ${title}`);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #fcf9f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-tertiary-fixed-variant": "#3e4943",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed-dim": "#8ad89c",
+                        "surface-dim": "#dcd9d9",
+                        "tertiary-fixed": "#d9e6dd",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf9f8",
+                        "secondary": "#815500",
+                        "tertiary-container": "#546059",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-fixed-variant": "#624000",
+                        "on-primary-fixed": "#00210c",
+                        "background": "#fcf9f8",
+                        "outline": "#707a6f",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "on-primary-fixed-variant": "#005227",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#6d4700",
+                        "on-background": "#1c1b1b",
+                        "secondary-fixed-dim": "#ffb94c",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#a5f4b6",
+                        "primary-container": "#1b6b3a",
+                        "on-tertiary-fixed": "#131e19",
+                        "on-tertiary-container": "#cddad1",
+                        "on-primary-container": "#9ae9ab",
+                        "tertiary-fixed-dim": "#bdcac1",
+                        "inverse-primary": "#8ad89c",
+                        "on-surface-variant": "#404940",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-tint": "#1c6c3b",
+                        "secondary-fixed": "#ffddb2",
+                        "tertiary": "#3d4842",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#feb234",
+                        "primary": "#005127",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfc9bd",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#291800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "sm": "8px",
+                        "container-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "title-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-md": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full sticky top-0 z-50 bg-surface shadow-sm flex items-center justify-between px-container-padding py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-secondary-container">person</span>
+</div>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-primary">Swaad AI</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="max-w-md mx-auto px-container-padding pt-md space-y-lg">
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-secondary" data-icon="search">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 bg-white border-none rounded-full shadow-[0px_4px_20px_rgba(27,107,58,0.08)] focus:ring-2 focus:ring-primary/20 text-body-lg font-body-lg placeholder-on-surface-variant/60" placeholder="Mutton Karahi..." type="text" value="Mutton Karahi"/>
+</div>
+<!-- Toggle Chips Row -->
+<div class="flex items-center gap-sm overflow-x-auto hide-scrollbar pb-xs">
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-white rounded-full font-label-lg text-label-lg whitespace-nowrap active:scale-95 transition-all">
+                Google Recipes <span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<button class="px-md py-sm bg-surface border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap active:scale-95 transition-all">
+                YouTube Videos
+            </button>
+<button class="px-md py-sm bg-surface border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap active:scale-95 transition-all">
+                Both
+            </button>
+</div>
+<!-- AI Summary Card -->
+<section class="bg-white border-l-4 border-secondary rounded-xl shadow-[0px_4px_20px_rgba(27,107,58,0.08)] p-md space-y-md animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-title-lg text-title-lg text-secondary">AI Summary</h2>
+</div>
+<div class="space-y-sm">
+<p class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Mutton Karahi Overview</p>
+<ul class="space-y-sm">
+<li class="flex gap-sm items-start">
+<span class="text-secondary font-bold font-title-lg leading-none">1.</span>
+<p class="font-body-md text-body-md text-on-surface">Use bone-in meat for better flavor; the marrow enriches the thick tomato gravy.</p>
+</li>
+<li class="flex gap-sm items-start">
+<span class="text-secondary font-bold font-title-lg leading-none">2.</span>
+<p class="font-body-md text-body-md text-on-surface">Ginger-garlic paste is key. Fry it well to remove the raw smell before adding spices.</p>
+</li>
+<li class="flex gap-sm items-start">
+<span class="text-secondary font-bold font-title-lg leading-none">3.</span>
+<p class="font-body-md text-body-md text-on-surface">Sauté on high heat initially to sear the meat and lock in the natural juices.</p>
+</li>
+<li class="flex gap-sm items-start">
+<span class="text-secondary font-bold font-title-lg leading-none">4.</span>
+<p class="font-body-md text-body-md text-on-surface">Finish with fresh coriander and julienned ginger for that authentic dhaba aroma.</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- Google Results -->
+<section class="space-y-md">
+<h3 class="font-title-lg text-title-lg text-on-surface-variant px-1">Recipe Suggestions</h3>
+<div class="space-y-md">
+<!-- Recipe Card 1 -->
+<div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(27,107,58,0.08)] p-md flex flex-col gap-sm active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-sm">
+<img alt="SpiceRoute Favicon" class="w-6 h-6 rounded-md object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsw8BuIrNqniCgRRAAVQMmfoD4kWw1rUMJEjHr6IH2ee411MZIYSHNboiFYwv9ODDkS__g39UrMXojkjs6cSPj4DV01hmJVZiPdGQ7ICSmskolG3qPGmYjrfWHmLPVFDReJxm194yNY8Su-KA_AmuLX7ZrPIlcluCz20o3dp2jMVBH99OOl-NH66Ap_lFJzw5URcbHdmCRCoxsv23lIDiFWTWoOtKOXwppaBtBOI5d7mSK2QXbFuDYFH5LPokXWF3WtwJpbhU4Eyg"/>
+<span class="font-label-md text-label-md text-on-surface-variant">SpiceRoute Recipes</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Authentic Mutton Karahi by SpiceRoute</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                        A traditional Punjabi style mutton karahi recipe that's easy to follow with step-by-step instructions for the perfect balance of spices.
+                    </p>
+<div class="flex items-center gap-md pt-sm border-t border-surface-container-low">
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-lg text-label-lg">45 min</span>
+</div>
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-lg text-label-lg">Main Course</span>
+</div>
+</div>
+</div>
+<!-- Recipe Card 2 (Variety) -->
+<div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(27,107,58,0.08)] p-md flex flex-col gap-sm active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[14px]">public</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Urdu Cooking Experts</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Mutton Karahi Special: Highway Style</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                        Discover the secrets of the famous highway karahi made with fresh tomatoes and black pepper.
+                    </p>
+<div class="flex items-center gap-md pt-sm border-t border-surface-container-low">
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-lg text-label-lg">55 min</span>
+</div>
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-lg text-label-lg">Intermediate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- YouTube Results -->
+<section class="space-y-md">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-title-lg text-title-lg text-on-surface-variant">Video Tutorials</h3>
+<button class="text-primary font-label-lg text-label-lg">See All</button>
+</div>
+<div class="flex gap-md overflow-x-auto hide-scrollbar -mx-container-padding px-container-padding pb-md">
+<!-- Video Card 1 -->
+<div class="flex-none w-[280px] space-y-sm">
+<div class="relative rounded-xl overflow-hidden aspect-[1.75] shadow-lg">
+<img alt="Mutton Karahi Video Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuobN3aWhOBaJw9ldcBIVmHIeC8niMRw3sXtFWB5NPNpMQAc6w-2KHoaH9VgiaWx0k6XEysneWJgfEAmdgw5oxadPsfhfV7nXlA3IunMejbxJT4EcL73eiGyZRLXfSmkluc-zIUvo2yggHGKkcr0ru1UwkabUBEE-BCNOklmHiYM04k59xePtdx5wdFSaF1e-Y_dilXVCsnwxAHBdiLy0lPRJOMFmwvdb6ZqC1s-j06zKf1M8S4c0QUyFTYWqFPwa-TcCF6g7-9mw"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-0.5 rounded text-label-md font-label-md">
+                            12:30
+                        </div>
+</div>
+<div class="px-1">
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface line-clamp-1">Perfect Pakistani Mutton Karahi Step by Step</h4>
+<div class="flex items-center gap-xs mt-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Chef's Table</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">1.2M views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="flex-none w-[280px] space-y-sm">
+<div class="relative rounded-xl overflow-hidden aspect-[1.75] shadow-lg">
+<img alt="Sindhi Biryani Video Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi2fdfiKmzYLc_Q6W-KiQuuJE3fQPDNfJC8HpmnraRCBZ75Lu0emvqmvOiifmP4lz3GNmsZBsEZ68ZLXpOw3sBhlpsNX03BU39BFBSTpEMIJ85sRauxgcFhKr7P0KtE1si9Xe5yyGc0ppZP9aznOuaBhsBTwIJ4JOPug6aZLMyzPoim6kJsufhYiwM0QwbqStKac5Uh8bK8LvAnBwXIC72KvJERcPtezHhzPqivVNUGKJb_bWBulTGktUfRoYBurEpGg0Tsc5b4u0"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-0.5 rounded text-label-md font-label-md">
+                            15:45
+                        </div>
+</div>
+<div class="px-1">
+<h4 class="font-body-lg text-body-lg font-bold text-on-surface line-clamp-1">Sindhi Biryani Secrets</h4>
+<div class="flex items-center gap-xs mt-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Traditional Eats</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">850K views</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]" data-icon="restaurant">restaurant</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0px_-4px_20px_rgba(27,107,58,0.08)] flex justify-around items-end pb-8 pt-sm px-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-lg text-label-lg">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="kitchen">kitchen</span>
+<span class="font-label-lg text-label-lg">Pantry</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-label-lg text-label-lg">Cook</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:bg-surface-container-high rounded-full transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-lg text-label-lg">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-lg text-label-lg">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for chips
+        const chips = document.querySelectorAll('button.rounded-full');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                // Simplified toggle logic for demonstration
+                if (!chip.innerText.includes('check')) {
+                    // chips.forEach(c => c.classList.remove('bg-primary', 'text-white'));
+                    // chip.classList.add('bg-primary', 'text-white');
+                }
+            });
+        });
+    </script>
+</body></html>

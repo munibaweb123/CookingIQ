@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "407315187297",
+    "project_id": "pakcook-ai-59281",
+    "storage_bucket": "pakcook-ai-59281.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:407315187297:android:ec3bd47fbb4519fa56cc20",
+        "android_client_info": {
+          "package_name": "com.example.pakcook_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqbtzYV_C0UvQG3MT79z8ujiy_7_ws7Uk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

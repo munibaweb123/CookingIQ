@@ -17,6 +17,16 @@ from .firebase_service import (
 
 app = FastAPI(title="PakCook AI Orchestration API", version="1.0.0")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Initialize Firebase (mock or real)
 try:
     # Assuming serviceAccountKey.json is in the root directory if it exists

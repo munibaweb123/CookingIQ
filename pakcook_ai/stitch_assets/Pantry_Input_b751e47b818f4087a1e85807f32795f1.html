@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ur"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#8ad89c",
+                      "on-surface": "#1c1b1b",
+                      "on-primary-container": "#9ae9ab",
+                      "on-surface-variant": "#404940",
+                      "surface-container-low": "#f6f3f2",
+                      "secondary": "#815500",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#313030",
+                      "primary-fixed": "#a5f4b6",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#1b6b3a",
+                      "on-primary-fixed-variant": "#005227",
+                      "inverse-primary": "#8ad89c",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb94c",
+                      "error": "#ba1a1a",
+                      "outline": "#707a6f",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-variant": "#e5e2e1",
+                      "surface-tint": "#1c6c3b",
+                      "tertiary-container": "#546059",
+                      "on-secondary-fixed": "#291800",
+                      "surface-container": "#f0eded",
+                      "on-primary-fixed": "#00210c",
+                      "on-tertiary-fixed": "#131e19",
+                      "secondary-container": "#feb234",
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary-fixed-variant": "#3e4943",
+                      "on-background": "#1c1b1b",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#3d4842",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#bfc9bd",
+                      "primary": "#005127",
+                      "on-secondary-fixed-variant": "#624000",
+                      "tertiary-fixed": "#d9e6dd",
+                      "background": "#fcf9f8",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#6d4700",
+                      "on-tertiary-container": "#cddad1",
+                      "secondary-fixed": "#ffddb2",
+                      "surface": "#fcf9f8",
+                      "tertiary-fixed-dim": "#bdcac1",
+                      "surface-bright": "#fcf9f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "3xl": "24px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "container-padding": "20px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Be Vietnam Pro"],
+                      "body-md": ["Be Vietnam Pro"],
+                      "label-md": ["Be Vietnam Pro"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "title-lg": ["Be Vietnam Pro"],
+                      "label-lg": ["Be Vietnam Pro"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#EAF7EE] text-on-background font-body-md min-h-screen flex justify-center overflow-x-hidden">
+<main class="w-full max-w-[390px] min-h-screen bg-[#EAF7EE] flex flex-col relative shadow-2xl">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-container-padding h-16 w-full sticky top-0 z-50 bg-[#EAF7EE]">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-transform duration-150 hover:bg-surface-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Apni kitchen batayein</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border-2 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a friendly Pakistani home chef with a warm smile, wearing a modern minimalist apron. The background is a soft-focus clean kitchen with mint green accents, bathed in natural morning light. The overall aesthetic is clean, inviting, and professional, maintaining the brand's cultural and modern fusion look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYnBXo5l_0agqUPLyYGuygEFI8GEaDaxveYlBY6ph8G4cQjaRJhgDbaCWUH0q8m0oqcsCR-VR-ukdQnS5xzd-oYDFkiCh30g7J5bQufeQoMuqZk_v7MXa1Wzt8McCGs2zz96LDJ96Iz61tPvFu2gjuSL24LgSnrlGyfeu-MlHr8qVknA4AGn8TliWeozl73nDn_Yev2t06KNi9BcelcEuY_ZAw7jauiuxRTaFs2EKEZ2_uJmBeBGoZJ4ygAQ1QbylK_kEP3Itv0jI"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 px-container-padding pb-32">
+<!-- Hero Illustration / Visual Guide -->
+<section class="mt-4 mb-8">
+<div class="w-full h-40 bg-white rounded-3xl overflow-hidden shadow-[0px_4px_20px_rgba(27,107,58,0.08)] relative flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<img class="w-full h-full object-cover opacity-90" data-alt="A top-down stylized flat lay of fresh Pakistani ingredients including vibrant red tomatoes, green chilies, onions, and various spices like turmeric and salt in small ceramic bowls. The composition is artistic and minimalist, set on a clean light green surface with soft diffused shadows, evoking a sense of freshness and culinary preparation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRPQSfi7LFeAewKcXE6Q__yduZkOym82rUwrQ0GLRdHbCtG4yJL-liyebYxctjtGimvfBj60cnBg3rSXgxAogXxKcFiv-F_zBxScwdscUjXbRrUUQJq9rLIGgX4V5ocn7daVtK2Yu4DSCxuso3DgzbY31INyDKALv1DepgkvMGCrZXDUyXTmetQfdtaw4zTanlEt2FIzXhv1w_Tsi-8htn-_9y6xRldCUBsU5unoiUZuPHhXwNL7oCoPOFhB0y9mmFn4dIcUJ8ViI"/>
+<div class="absolute inset-0 flex flex-col justify-center px-6 bg-gradient-to-t from-black/40 via-transparent to-transparent">
+<p class="text-white font-title-lg text-title-lg">What's in your pantry?</p>
+<p class="text-white/80 font-label-lg text-label-lg uppercase tracking-widest">Identify ingredients easily</p>
+</div>
+</div>
+</section>
+<!-- Input Methods -->
+<section class="mb-8 flex justify-between gap-3">
+<button class="flex-1 h-14 bg-white rounded-2xl flex items-center justify-center gap-2 shadow-[0px_4px_20px_rgba(27,107,58,0.08)] active:scale-95 transition-all text-primary border-2 border-primary">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+<span class="font-label-lg text-label-lg">Type</span>
+</button>
+<button class="flex-1 h-14 bg-white rounded-2xl flex items-center justify-center gap-2 shadow-[0px_4px_20px_rgba(27,107,58,0.08)] active:scale-95 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+<span class="font-label-lg text-label-lg">Voice</span>
+</button>
+<button class="flex-1 h-14 bg-white rounded-2xl flex items-center justify-center gap-2 shadow-[0px_4px_20px_rgba(27,107,58,0.08)] active:scale-95 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+<span class="font-label-lg text-label-lg">Photo</span>
+</button>
+</section>
+<!-- Large Text Field -->
+<section class="mb-6">
+<div class="relative group">
+<textarea class="w-full bg-white rounded-3xl p-6 text-on-surface-variant font-body-lg text-body-lg border-none shadow-[0px_4px_20px_rgba(27,107,58,0.08)] focus:ring-2 focus:ring-primary h-36 resize-none transition-shadow" placeholder="Tamatar, dahi, chicken..."></textarea>
+<div class="absolute bottom-4 right-4 text-primary/40">
+<span class="material-symbols-outlined" data-icon="auto_fix">auto_fix</span>
+</div>
+</div>
+</section>
+<!-- Detected Ingredients Section -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-lg text-title-lg text-on-surface">Pehchani gayi cheezein</h2>
+<span class="text-primary font-label-lg text-label-lg bg-primary/10 px-3 py-1 rounded-full">6 items</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<!-- Vegetables (Green Chips) -->
+<div class="flex items-center gap-1.5 bg-[#D1E7D8] text-primary px-3 py-2 rounded-full font-label-lg text-label-lg border border-primary/20 hover:bg-primary/20 transition-colors cursor-default">
+<span>Tamatar</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1.5 bg-[#D1E7D8] text-primary px-3 py-2 rounded-full font-label-lg text-label-lg border border-primary/20 hover:bg-primary/20 transition-colors cursor-default">
+<span>Piyaz</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+<!-- Proteins (Red Chips) -->
+<div class="flex items-center gap-1.5 bg-error-container text-[#93000a] px-3 py-2 rounded-full font-label-lg text-label-lg border border-[#93000a]/20 hover:bg-[#93000a]/10 transition-colors cursor-default">
+<span>Chicken</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1.5 bg-error-container text-[#93000a] px-3 py-2 rounded-full font-label-lg text-label-lg border border-[#93000a]/20 hover:bg-[#93000a]/10 transition-colors cursor-default">
+<span>Mutton</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+<!-- Spices (Yellow Chips) -->
+<div class="flex items-center gap-1.5 bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-full font-label-lg text-label-lg border border-secondary/20 hover:bg-secondary/20 transition-colors cursor-default">
+<span>Haldi</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-full font-label-lg text-label-lg border border-secondary/20 hover:bg-secondary/20 transition-colors cursor-default">
+<span>Namak</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" data-icon="close">close</span>
+</div>
+</div>
+</section>
+<!-- Recommendation Tip Card -->
+<section class="mt-4">
+<div class="bg-primary-container text-on-primary-container p-6 rounded-3xl relative overflow-hidden flex items-center gap-4">
+<div class="z-10 bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="z-10">
+<p class="font-title-lg text-title-lg text-white">AI Suggestion</p>
+<p class="text-white/80 font-body-md text-body-md">Masalay add karein behtar recipes ke liye!</p>
+</div>
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+</section>
+</div>
+<!-- Sticky Bottom Button -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] p-container-padding bg-gradient-to-t from-[#EAF7EE] via-[#EAF7EE] to-transparent pt-10">
+<button class="w-full h-16 bg-primary text-white rounded-2xl flex items-center justify-center gap-3 shadow-[0px_8px_24px_rgba(0,0,0,0.12)] active:scale-95 transition-all hover:opacity-95">
+<span class="material-symbols-outlined text-secondary-container" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-headline-md text-headline-md">🤖 AI se poocho</span>
+</button>
+</div>
+<!-- Bottom Navigation Spacer -->
+<div class="h-24"></div>
+</main>
+<script>
+        // Micro-interaction for the input focus
+        const textarea = document.querySelector('textarea');
+        const container = textarea.parentElement;
+        
+        textarea.addEventListener('focus', () => {
+            container.classList.add('scale-[1.02]');
+            container.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        });
+
+        textarea.addEventListener('blur', () => {
+            container.classList.remove('scale-[1.02]');
+        });
+
+        // Simple feedback for chip deletion
+        document.querySelectorAll('.material-symbols-outlined[data-icon="close"]').forEach(closeBtn => {
+            closeBtn.addEventListener('click', (e) => {
+                const chip = e.target.closest('div');
+                chip.style.opacity = '0';
+                chip.style.transform = 'scale(0.8)';
+                chip.style.transition = 'all 0.2s ease';
+                setTimeout(() => chip.remove(), 200);
+            });
+        });
+    </script>
+</body></html>
