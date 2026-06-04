@@ -19,7 +19,7 @@ class DishRecommendation {
 
   factory DishRecommendation.fromJson(Map<String, dynamic> json) {
     return DishRecommendation(
-      name: json['name'] ?? '',
+      name: json['dish'] ?? '',
       feasibilityScore: (json['feasibility_score'] ?? 0).toDouble(),
       matchedIngredients: List<String>.from(json['matched_ingredients'] ?? []),
       missingIngredients: List<String>.from(json['missing_ingredients'] ?? []),

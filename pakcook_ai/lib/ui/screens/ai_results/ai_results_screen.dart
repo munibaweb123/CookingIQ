@@ -146,7 +146,9 @@ class _AiResultsScreenState extends ConsumerState<AiResultsScreen> {
             missingIngredients: rec.missingIngredients,
             cookTime: '${rec.cookingTimeMinutes} min',
             spiceLevel: rec.spiceLevel,
-            onPlanTap: () => context.push('/home/dish/${rec.name}'),
+            onPlanTap: () {
+              context.push('/home/dish/${rec.name}');
+            },
           );
         }),
         Padding(

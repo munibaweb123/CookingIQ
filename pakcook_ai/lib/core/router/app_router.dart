@@ -106,7 +106,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'dish/:id',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => const DishDetailScreen(),
+                    builder: (context, state) => DishDetailScreen(
+                      id: state.pathParameters['id'],
+                    ),
                   ),
                 ]
               ),

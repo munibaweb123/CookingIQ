@@ -11,7 +11,8 @@ import '../../../data/services/api_service.dart';
 import '../../../data/models/search_response.dart';
 
 class DishDetailScreen extends ConsumerStatefulWidget {
-  const DishDetailScreen({super.key});
+  final String? id;
+  const DishDetailScreen({super.key, this.id});
 
   @override
   ConsumerState<DishDetailScreen> createState() => _DishDetailScreenState();
@@ -35,7 +36,7 @@ class _DishDetailScreenState extends ConsumerState<DishDetailScreen> with Single
   @override
   Widget build(BuildContext context) {
     // Mock data for the UI
-    const dishName = 'Chicken Karahi';
+    final dishName = widget.id ?? 'Chicken Karahi';
     const cuisine = 'Punjabi';
     const feasibility = 0.85;
     const missingIngredients = ['Adrak', 'Hari Mirch'];
