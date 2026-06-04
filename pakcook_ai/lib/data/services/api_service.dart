@@ -16,9 +16,10 @@ class ApiService {
 
   Future<RecommendResponse> getRecommendations(List<String> ingredients, String language) async {
     try {
+      final inputText = ingredients.join(', ');
       final response = await _dio.post(ApiConstants.recommendEndpoint, data: {
-        'ingredients': ingredients,
-        'language': language,
+        'input_text': inputText,
+        'user_id': 'demo_user', // Provide a required dummy user id
       });
       return RecommendResponse.fromJson(response.data);
     } catch (e) {
@@ -40,8 +41,8 @@ class ApiService {
 
   Future<SearchResponse> searchRecipes(String query) async {
     try {
-      final response = await _dio.get(ApiConstants.searchEndpoint, queryParameters: {
-        'q': query,
+      final response = await _dio.post(ApiConstants.searchEndpoint, data: {
+        'query': query,
       });
       return SearchResponse.fromJson(response.data);
     } catch (e) {

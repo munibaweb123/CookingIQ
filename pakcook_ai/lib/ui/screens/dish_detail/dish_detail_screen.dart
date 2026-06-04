@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../widgets/feasibility_bar.dart';
 import '../../widgets/ingredient_chip.dart';
 import '../../widgets/step_tile.dart';
+import '../../widgets/youtube_card.dart';
+import '../../../data/services/api_service.dart';
+import '../../../data/models/search_response.dart';
 
 class DishDetailScreen extends ConsumerStatefulWidget {
   const DishDetailScreen({super.key});
@@ -274,6 +278,48 @@ class _DishDetailScreenState extends ConsumerState<DishDetailScreen> with Single
     );
   }
 
+  Future<void> _launchUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (!await launchUrl(uri)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not launch URL')),
+        );
+      }
+    }
+  }
+
+  String _formatDuration(String isoDuration) {
+    final match = RegExp(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?').firstMatch(isoDuration);
+    if (match != null) {
+      final h = match.group(1) ?? '0';
+      final m = match.group(2) ?? '0';
+      final s = match.group(3) ?? '0';
+      
+      int hours = int.parse(h);
+      int minutes = int.parse(m);
+      int seconds = int.parse(s);
+      
+      if (hours > 0) {
+        return '$hours:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+      } else {
+        return '$minutes:${seconds.toString().padLeft(2, '0')}';
+      }
+    }
+    return isoDuration;
+  }
+
+  String _formatViews(String viewCountStr) {
+    final views = int.tryParse(viewCountStr);
+    if (views == null) return viewCountStr;
+    if (views >= 1000000) {
+      return '${(views / 1000000).toStringAsFixed(1)}M views';
+    } else if (views >= 1000) {
+      return '${(views / 1000).toStringAsFixed(1)}K views';
+    }
+    return '$views views';
+  }
+
   Widget _buildTabContent() {
     return SizedBox(
       height: 400, // Fixed height for demo, ideally should expand
@@ -293,16 +339,46 @@ class _DishDetailScreenState extends ConsumerState<DishDetailScreen> with Single
             ],
           ),
           // Video tab
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.play_circle_fill, size: 64, color: AppColors.chiliRed),
-                const SizedBox(height: 16),
-                const Text('YouTube Video Integration', style: TextStyle(fontWeight: FontWeight.bold)),
-                Text('Tap to play video', style: TextStyle(color: AppColors.textMuted.withValues(alpha: 0.8))),
-              ],
-            ),
+          FutureBuilder<SearchResponse>(
+            future: ApiService().searchRecipes('Chicken Karahi'),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator(color: AppColors.primaryGreen));
+              }
+              if (snapshot.hasError) {
+                return Center(
+                  child: Text(
+                    "Error: ${snapshot.error}",
+                    style: const TextStyle(color: AppColors.chiliRed),
+                  ),
+                );
+              }
+              
+              final videos = snapshot.data?.youtubeResults ?? [];
+              if (videos.isEmpty) {
+                return const Center(child: Text("No videos found."));
+              }
+              
+              return ListView.builder(
+                padding: const EdgeInsets.all(20),
+                scrollDirection: Axis.vertical,
+                itemCount: videos.length,
+                itemBuilder: (context, index) {
+                  final video = videos[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 16.0),
+                    child: YouTubeCard(
+                      thumbnailUrl: video.thumbnailUrl,
+                      title: video.title,
+                      channelName: video.channelName,
+                      duration: _formatDuration(video.duration),
+                      views: _formatViews(video.viewCount),
+                      onTap: () => _launchUrl(video.videoUrl),
+                    ),
+                  );
+                },
+              );
+            },
           ),
         ],
       ),

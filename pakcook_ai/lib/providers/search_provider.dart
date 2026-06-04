@@ -1,16 +1,30 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../data/models/search_response.dart';
+import '../data/services/api_service.dart';
 
-class SearchNotifier extends Notifier<String> {
+class SearchNotifier extends AutoDisposeAsyncNotifier<SearchResponse?> {
   @override
-  String build() {
-    return "";
+  FutureOr<SearchResponse?> build() {
+    return null;
   }
 
-  void search(String query) {
-    state = query;
+  Future<void> search(String query) async {
+    if (query.isEmpty) {
+      state = const AsyncValue.data(null);
+      return;
+    }
+    state = const AsyncValue.loading();
+    try {
+      final apiService = ApiService();
+      final response = await apiService.searchRecipes(query);
+      state = AsyncValue.data(response);
+    } catch (e, stack) {
+      state = AsyncValue.error(e, stack);
+    }
   }
 }
 
-final searchProvider = NotifierProvider<SearchNotifier, String>(() {
+final searchProvider = AutoDisposeAsyncNotifierProvider<SearchNotifier, SearchResponse?>(() {
   return SearchNotifier();
 });

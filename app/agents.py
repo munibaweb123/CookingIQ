@@ -97,15 +97,20 @@ def recommend_recipes(pantry_analysis: PantryAnalysis) -> tuple[Dict[str, Any], 
     scored_recipes = []
     
     for recipe in recipes:
-        required = [r.lower() for r in recipe.get('required_ingredients', [])]
+        required = recipe.get('required_ingredients', [])
         matched = []
         missing = []
-        for req in required:
-            # Simple substring matching, could be improved with embeddings/LLM
-            if any(avail in req or req in avail for avail in available_names):
-                matched.append(req)
+        for orig_req in required:
+            req_lower = orig_req.lower()
+            # Try to get the canonical name if it exists in aliases, else use the raw lower name
+            from .language_processor import INGREDIENT_ALIASES
+            canonical_req = INGREDIENT_ALIASES.get(req_lower, req_lower)
+            
+            # Simple substring matching against available names (which are in canonical English)
+            if any(avail in canonical_req or canonical_req in avail for avail in available_names):
+                matched.append(orig_req)
             else:
-                missing.append(req)
+                missing.append(orig_req)
                 
         total_req = len(required)
         feasibility_score = (len(matched) / total_req * 100) if total_req > 0 else 0
